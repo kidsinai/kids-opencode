@@ -15,6 +15,7 @@ jobs:
   build-and-test:
     name: Lint, typecheck, test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     permissions:
       contents: read
@@ -41,7 +42,9 @@ jobs:
 
       - name: Shell-script lint (shellcheck)
         run: |
-          sudo apt-get install -y shellcheck
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get install -y shellcheck
+          fi
           # Wrapper + installer + postinstall must lint clean. We don't gate
           # on every warning but errors fail the run.
           shellcheck -S error \
@@ -56,6 +59,9 @@ jobs:
           sh -n bin/kids-opencode
           sh -n packages/kids-opencode/bin/kids-opencode
           sh -n packages/kids-opencode/scripts/postinstall.sh
+
+      - name: Workflow contract tests
+        run: python3 -m unittest discover -s .github -p 'test_*.py'
 
       - name: TypeScript typecheck (all workspaces)
         run: bun --filter '*' typecheck
@@ -100,6 +106,7 @@ jobs:
   notify-stale-upstream:
     name: Notify on stale upstream opencode
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: github.event_name == 'workflow_dispatch'
     steps:
       - name: Check latest @opencode-ai/sdk

@@ -6,6 +6,12 @@ This file covers the user-facing CLI (`kids-opencode`), the plugin (`@kidsinai/k
 
 ---
 
+## 2026-12-12 — CI workflow hardening
+
+### CI
+
+- Added explicit `timeout-minutes` to all 6 jobs across all 5 workflows (preserving `ubuntu-latest` for Bun/`shellcheck`), and added static `.github/test_workflows.py` wired into `ci.yml#build-and-test`.
+
 ## [Unreleased]
 
 ### Changed

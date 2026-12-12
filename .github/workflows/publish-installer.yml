@@ -39,6 +39,7 @@ jobs:
   publish:
     name: Build + upload installer artefacts
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     permissions:
       id-token: write    # OIDC for AWS
